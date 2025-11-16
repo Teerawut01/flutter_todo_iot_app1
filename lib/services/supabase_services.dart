@@ -44,8 +44,45 @@ class SupabaseServices {
   }
 
   // สร้งค์ชันสำหรับเพิ่มข้อมูลใหม่ลงในตาราง todo_tb ใน Supabase
+  Future<bool> addTodo(Todo todo) async {
+    // แปลงข้อมูลจาก App เพื่อส่งไปยัง Supabase
+    final todoMap = todo.toMapForAdd();
+    // ส่งข้อมูลไปยัง Supabase
+    try {
+      // โค้ดตัวนนี้ส่งไปบันท
+      await supabase.from('todo_tb').insert(todoMap);
+      return true;
+    } catch (ex) {
+      print('เกิดข้อผิดพลาดในการเพิ่มข้อมูล: $ex');
+      return false;
+    }
+  }
 
   // สร้างฟังก์ชันสำหรับอัปเดตข้อมูลในตาราง todo_tb ใน Supabase
+  Future<bool> updateTodo(Todo todo) async {
+    // แปลงข้อมูลจาก App เพื่อส่งไปยัง Supabase   แก้ไข
+    final todoMap = todo.toMapForUpdate();
+    // ส่งข้อมูลไปยัง Supabase
+    try {
+      // โค้ดตัวนนี้ส่งไปบันท แก้ไข
+      await supabase.from('todo_tb').update(todoMap).eq('id', todo.id!);
+      return true;
+    } catch (ex) {
+      print('เกิดข้อผิดพลาดในการแก้ไขข้อมูล: $ex');
+      return false;
+    }
+  }
 
   // สร้างฟังก์ชันสำหรับลบข้อมูลจากตาราง todo_tb ใน Supabase
+  Future<bool> deleteTodo(Todo todo) async {
+    // เวลาลบไม่ต้องส่งข้อมูล แต้มีเงื่อนไข id เพื่อระบุว่าจะลบข้อมูลแถวไหน
+    try {
+      // โค้ดตัวนนี้ส่งไปลบ
+      await supabase.from('todo_tb').delete().eq('id', todo.id!);
+      return true;
+    } catch (ex) {
+      print('เกิดข้อผิดพลาดในการลบข้อมูล: $ex');
+      return false;
+    }
+  }
 }

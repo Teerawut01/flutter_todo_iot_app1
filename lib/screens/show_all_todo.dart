@@ -110,9 +110,14 @@ class _ShowAllTodoUiState extends State<ShowAllTodoUi> {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) => UpdateDeleteTodoUi(),
+                                  builder: (context) => UpdateDeleteTodoUi(
+                                    todo: dataShow[index],
+                                  ),
                                 ),
-                              );
+                              ).then((value) {
+                                // เมื่อย้อนกลับมาจากหน้า UpdateDeleteTodoUi ให้ทำการดึงข้อมูลใหม่
+                                getTodoAction();
+                              });
                             },
                             leading: Image.asset(
                               'assets/images/todo1.png',
@@ -146,7 +151,10 @@ class _ShowAllTodoUiState extends State<ShowAllTodoUi> {
             MaterialPageRoute(
               builder: (context) => AddTodoUi(),
             ),
-          );
+          ).then((value) {
+            // เมื่อย้อนกลับมาจากหน้า AddTodoUi ให้ทำการดึงข้อมูลใหม่
+            getTodoAction();
+          });
         },
         child: Icon(
           Icons.add,
